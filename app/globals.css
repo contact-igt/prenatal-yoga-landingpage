@@ -275,7 +275,7 @@ svg { flex-shrink: 0; }
 .journey-steps .step-caption { margin-top: 16px; font-size: 10px; color: var(--clay-dark); }
 .journey-steps h3 { font-size: 22px; max-width: 300px; margin-bottom: 15px; }
 .journey-steps p { font-size: 12px; line-height: 1.9; }
-.journey-cta { margin-top: 35px; }
+.journey-cta { margin-top: 35px; display: flex; justify-content: center; }
 
 /* 06 — clay, authentic group photography, and a proposed programme ledger. */
 .conscious-section { position: relative; background: transparent; overflow: hidden; }
