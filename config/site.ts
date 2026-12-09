@@ -20,7 +20,7 @@ export const site = {
 
 // The revised client PDF specifies the online programme and monthly fee.
 export const yoga = {
-  showPrice: true,
+  showPrice: false,
   monthlyFee: 4500,
   currency: "INR",
   tax: "Applicable taxes, if any, and final enrolment details will be confirmed before registration.",

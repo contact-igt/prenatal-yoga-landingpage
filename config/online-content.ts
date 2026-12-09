@@ -259,7 +259,7 @@ export const onlineFaqs = [
   { question: "Do I need to be flexible to do prenatal yoga?", answer: "No particular level of flexibility is needed to enquire. Prenatal yoga focuses on movements appropriate for pregnancy, rather than difficult poses or achieving a certain level of flexibility." },
   { question: "Is prenatal yoga safe for every pregnant woman?", answer: "Not necessarily. Some pregnancies require exercise modifications or restrictions. Your obstetrician should advise you about suitability before you begin." },
   { question: "Can prenatal yoga help me prepare for childbirth?", answer: "Prenatal yoga can introduce movement, breathing and relaxation skills that may be useful during pregnancy and labour. However, it cannot guarantee a particular birth experience or mode of delivery." },
-  { question: "How much do the online prenatal yoga classes cost?", answer: "The monthly programme fee is ₹4,500. Our team will confirm the current class schedule, enrolment details and any applicable taxes before you join." },
+  { question: "How much do the online prenatal yoga classes cost?", answer: "Please enquire with our team for current fee and enrolment details." },
   { question: "Do I need to be an existing BirthWave patient?", answer: "No. You can enquire about the online classes even if you're not currently receiving pregnancy care at The BirthWave. Any required medical clearance or consultation can be discussed with the team." },
   { question: "How do I register for the online classes?", answer: "Simply fill out the enquiry form below. Our team will contact you with current batch information and guide you through the registration process." },
 ];

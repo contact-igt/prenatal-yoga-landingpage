@@ -14,7 +14,7 @@ import { FloatingToolbar, WhatsAppIcon } from "@/components/floating-toolbar";
 import { Footer } from "@/components/footer";
 import { HeroImageAlignment } from "@/components/hero-image-alignment";
 import { approachPoints, classActivities, onlineBenefits, onlineCopy as copy, onlinePoints, onlineSteps, videoCarouselItems } from "@/config/online-content";
-import { site, yogaFee } from "@/config/site";
+import { site } from "@/config/site";
 
 const benefitIcons = ["warmup", "breathing", "mobility", "lotus"] as const;
 const onlineCards = [
@@ -33,7 +33,7 @@ const understandingFeatures = [
 const yogaPhoto = "/images/d056632c-5977-49a3-97ed-7995e66680f7-clean.webp";
 const stepPhotos = [
   { src: "/images/consultation-notebook.webp", alt: "A doctor writing notes during a BirthWave consultation" },
-  { src: "/images/yoga-education.webp", alt: "An instructor speaking to a group of prenatal class participants" },
+  { src: "/images/class-community.webp", alt: "Participants gathered for a supportive prenatal class" },
   { src: "/images/doctor-santoshi.webp", alt: "An obstetrician at The BirthWave" },
   { src: yogaPhoto, alt: "An expectant mother seated on a yoga mat" },
 ];
@@ -230,7 +230,7 @@ export default function Home() {
         <div className="yoga-section-background" aria-hidden="true"><Image src="/images/2bdbbdf6-60eb-4fa4-aadd-c93e2a44c64a.png" alt="" fill sizes="100vw" /></div>
         <div className="container yoga-editorial-layout">
           <div className="yoga-intro" data-reveal="up"><p className="eyebrow">{copy.fees.eyebrow}</p><h2 id="fees-heading">{copy.fees.title}</h2><p>{copy.fees.body}</p></div>
-          <div className="yoga-details" data-reveal="up"><div className="yoga-price-panel"><div className="price-summary"><p className="eyebrow">Monthly Fee</p><div className="price-display"><strong>{yogaFee}</strong><span>per month</span></div></div>
+          <div className="yoga-details" data-reveal="up"><div className="yoga-price-panel">
             <dl className="service-details">{copy.fees.details.map(item => <div key={item.title}><dt>{item.title}</dt><dd>{item.body}</dd></div>)}</dl>
             <p className="small-copy inclusions-note">{copy.fees.tax}</p><EnquiryLink>Enquire About Online Yoga Batches</EnquiryLink>
           </div></div>

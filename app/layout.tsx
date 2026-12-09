@@ -24,7 +24,7 @@ const productionUrl = "https://prenatal-yoga-landingpage-flame.vercel.app";
 export const metadata: Metadata = {
   metadataBase: new URL(site.canonical || productionUrl),
   title,
-  description: "Explore guided online prenatal yoga classes with The BirthWave. Pregnancy-appropriate movement, breathing and relaxation from home. ₹4,500 per month, subject to medical suitability.",
+  description: "Explore guided online prenatal yoga classes with The BirthWave. Pregnancy-appropriate movement, breathing and relaxation from home. Enquire for current class and enrolment details.",
   robots: { index: site.indexable, follow: site.indexable },
   icons: { icon: "/brand/logo.png" },
   ...(site.canonical ? { alternates: { canonical: site.canonical } } : {}),
