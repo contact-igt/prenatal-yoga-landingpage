@@ -7,8 +7,6 @@ import { RevealObserver } from "@/components/ui/reveal";
 import { YogaIcon } from "@/components/ui/yoga-icon";
 import { FAQ } from "@/components/faq";
 import { ProgrammeActivities } from "@/components/programme-activities";
-import { PrenatalGallery } from "@/components/prenatal-gallery";
-import galleryStyles from "@/components/prenatal-gallery.module.css";
 import { VideoCarousel } from "@/components/video-carousel";
 import { FloatingToolbar, WhatsAppIcon } from "@/components/floating-toolbar";
 import { Footer } from "@/components/footer";
@@ -87,23 +85,6 @@ export default function Home() {
             </ul>
           </div>
         </div>
-      </section>
-
-      <section id="gallery" className={`section ${galleryStyles.section}`} aria-labelledby="gallery-heading">
-        <div className={galleryStyles.heading} data-reveal="up">
-          <div className={galleryStyles.title}>
-            <p className="eyebrow">A LOOK INSIDE</p>
-            <h2 id="gallery-heading">Prenatal Yoga in Practice</h2>
-            <svg className={galleryStyles.illustration} viewBox="0 0 240 300" fill="none" aria-hidden="true">
-              <g stroke="currentColor" strokeWidth="1.35" strokeLinecap="round">
-                <path d="M50 250 V130 C50 65 140 65 140 130 V250 M100 250 V130 C100 65 190 65 190 130 V250 M72 250 V130 C72 85 118 85 118 130 V250 M122 250 V130 C122 85 168 85 168 130 V250 M35 258 H205" />
-                <path d="M120 42 C115 35 105 28 105 20 C105 11 116 10 120 17 C124 10 135 11 135 20 C135 28 125 35 120 42 Z" fill="currentColor" />
-              </g>
-            </svg>
-          </div>
-          <p className={galleryStyles.intro}>See guided stretches, supported movement and group practice from The BirthWave’s in-person sessions.</p>
-        </div>
-        <PrenatalGallery />
       </section>
 
       <section id="benefits" className="section benefits-section" aria-labelledby="benefits-heading">
