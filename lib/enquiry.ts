@@ -1,3 +1,4 @@
+import type { LeadAttribution } from "@/lib/attribution";
 export const interests = ["Prenatal Yoga", "Conscious Pregnancy updates", "Both"] as const;
 export type Interest = (typeof interests)[number];
 export type EnquiryData = {
@@ -13,7 +14,6 @@ export type EnquiryErrors = Partial<Record<keyof EnquiryData, string>>;
 export const emptyEnquiry: EnquiryData = {
   fullName: "", mobile: "", email: "", interest: "Prenatal Yoga", pregnancyWeeks: "", question: "", contactConsent: false,
 };
-
 export function sanitizeFullName(value: string) {
   return value.replace(/[^A-Za-z\s'-]/g, "").replace(/^[\s'-]+/g, "").slice(0, 100);
 }
@@ -40,12 +40,11 @@ export function validateEnquiry(data: EnquiryData): EnquiryErrors {
   return errors;
 }
 
-export type EnquiryContext = { placement: "hero" | "final"; consentVersion: "2026-11-19"; classFormat: "Online"; programme: "Regular Prenatal Yoga" };
+export type EnquiryContext = { placement: "hero" | "final"; consentVersion: "2026-11-19"; classFormat: "Online"; programme: "Regular Prenatal Yoga"; attribution: LeadAttribution };
 export type EnquirySubmitHandler = (data: Readonly<EnquiryData>, context: EnquiryContext) => Promise<void>;
 
 export class EnquiryUnavailableError extends Error {}
 export const submitEnquiry: EnquirySubmitHandler = async (data, context) => {
-  void context;
   const submissionId = crypto.randomUUID();
   const response = await fetch("/api/enquiry", {
     method: "POST",
@@ -54,6 +53,10 @@ export const submitEnquiry: EnquirySubmitHandler = async (data, context) => {
       ...data,
       submissionId,
       interest: data.interest || "Prenatal Yoga",
+      attribution: context.attribution,
+      consentVersion: context.consentVersion,
+      source_key: "birthwave_prenatal_yoga",
+      enquiry_type: "prenatal_yoga_enquiry",
     }),
   });
 
