@@ -1,10 +1,11 @@
 "use client";
 
-import { useRef, useState, useSyncExternalStore, type FormEvent } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { Check, LoaderCircle, Send } from "lucide-react";
 import { privacyMessage, site } from "@/config/site";
 import { emptyEnquiry, EnquiryUnavailableError, sanitizeEmail, sanitizeFullName, sanitizeMobile, submitEnquiry, validateEnquiry, type EnquiryData, type EnquiryErrors } from "@/lib/enquiry";
 import { onlineCopy } from "@/config/online-content";
+import { ensureFirstTouchCaptured, getLeadAttribution } from "@/lib/attribution";
 
 const copy = onlineCopy.enquiry;
 
@@ -24,6 +25,7 @@ export function EnquiryForm({ placement }: { placement: "hero" | "final" }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const submitButton = useRef<HTMLButtonElement>(null);
   const previousOverflow = useRef("");
+  useEffect(() => { ensureFirstTouchCaptured(); }, []);
   const id = (field: string) => `${placement}-${field}`;
 
   function update<K extends keyof EnquiryData>(key: K, value: EnquiryData[K]) {
@@ -45,7 +47,7 @@ export function EnquiryForm({ placement }: { placement: "hero" | "final" }) {
     setBusy(true);
     setSubmissionError("");
     try {
-      await submitEnquiry({ ...data, fullName: data.fullName.trim(), mobile: data.mobile.trim(), email: data.email.trim(), pregnancyWeeks: data.pregnancyWeeks.trim(), question: data.question.trim() }, { placement, consentVersion: "2026-11-19", classFormat: "Online", programme: "Regular Prenatal Yoga" });
+      await submitEnquiry({ ...data, fullName: data.fullName.trim(), mobile: data.mobile.trim(), email: data.email.trim(), pregnancyWeeks: data.pregnancyWeeks.trim(), question: data.question.trim() }, { placement, consentVersion: "2026-11-19", classFormat: "Online", programme: "Regular Prenatal Yoga", attribution: getLeadAttribution() });
       setData({ ...emptyEnquiry });
       previousOverflow.current = document.body.style.overflow;
       document.body.style.overflow = "hidden";

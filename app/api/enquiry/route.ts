@@ -40,6 +40,8 @@ export async function POST(request: Request) {
   const mobile = asString(input.mobile);
   const email = asString(input.email);
   const question = asString(input.question);
+  const rawAttribution = isObject(input.attribution) ? input.attribution : {};
+  const attributionString = (key: string, maxLength: number) => asString(rawAttribution[key]).slice(0, maxLength);
   const submissionId = asString(input.submissionId) || crypto.randomUUID();
   const data: EnquiryData = {
     fullName,
@@ -73,10 +75,22 @@ export async function POST(request: Request) {
     consent: data.contactConsent,
     external_submission_id: submissionId,
     attribution: {
-      source: "prenatal_yoga",
-      channel: "Landing Page",
-      landing_page: "/",
+      source: attributionString("source", 120) || "Direct",
+      campaign: attributionString("campaign", 160),
+      creative: attributionString("creative", 160),
+      channel: "Form",
+      landing_page: attributionString("landing_page", 255) || "/",
+      referrer: attributionString("referrer", 500),
+      utm_source: attributionString("utm_source", 160) || "direct",
+      utm_medium: attributionString("utm_medium", 160) || "none",
+      utm_campaign: attributionString("utm_campaign", 160) || "none",
+      utm_content: attributionString("utm_content", 160) || "none",
+      utm_term: attributionString("utm_term", 160) || "none",
+      gclid: attributionString("gclid", 255),
+      fbclid: attributionString("fbclid", 255),
     },
+    consent_version: asString(input.consentVersion) || "2026-11-19",
+    enquiry_type: asString(input.enquiry_type) || "prenatal_yoga_enquiry",
   };
 
   try {
